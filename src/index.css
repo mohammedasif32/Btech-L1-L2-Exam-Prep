@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-cadbury-blue: #40A5D3;
+  --color-cadbury-teal: #4DA994;
+  --color-cadbury-green: #56AA4A;
+}
+
+:root {
+  --paper-bg: #ffffff;
+  --paper-surface: #f4f7f9;
+  --paper-ink: #182026;
+  --paper-muted: #4b5c68;
+  --paper-border: #d8e1e8;
+}
+
+html, body {
+  font-family: var(--font-sans);
+  background-color: var(--paper-surface);
+  color: var(--paper-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.cadbury-gradient {
+  background: linear-gradient(180deg, #40A5D3 0%, #4DA994 52%, #56AA4A 100%);
+}
+
+.cadbury-gradient-horizontal {
+  background: linear-gradient(100deg, #40A5D3 0%, #4DA994 52%, #56AA4A 100%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* SEN Colour Overlays */
+.sen-overlay-white { --reading-bg: #ffffff; --reading-surface: #f4f7f9; --reading-ink: #182026; }
+.sen-overlay-cream { --reading-bg: #fdf6e3; --reading-surface: #f5ecce; --reading-ink: #22201a; }
+.sen-overlay-blue { --reading-bg: #ebf4fa; --reading-surface: #dcebf5; --reading-ink: #16222c; }
+.sen-overlay-mint { --reading-bg: #edf7f0; --reading-surface: #ddefe2; --reading-ink: #16261b; }
+.sen-overlay-peach { --reading-bg: #fdf0e8; --reading-surface: #f6e1d3; --reading-ink: #261c16; }
+
+.reading-area {
+  background-color: var(--reading-bg, #ffffff);
+  color: var(--reading-ink, #182026);
+}
+
+/* Accessible Focus Rings */
+:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 2px;
+}
+
+/* Print styles for A4 student reports & mark schemes */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Cadbury Digital Dojo",
+  "description": "Multiplayer BTEC Level 1/2 ICT Unit 2 Technology Systems learning dojo, SEN-friendly exam simulator, Teacher Area, and printable mock exam generator for Cadbury Sixth Form College.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
